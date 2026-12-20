@@ -1,0 +1,52 @@
+﻿Challenge 3: Calculate account balances
+
+Given a collection of transactions:
+
+public record AccountTransaction(
+    string AccountNumber,
+    decimal Amount,
+    TransactionType Type);
+
+public enum TransactionType
+{
+    Credit,
+    Debit
+}
+
+
+Calculate the balance for every account.
+
+Rules:
+- Credits increase the balance.
+- Debits decrease the balance.
+- Accounts without transactions must not appear.
+- Return accounts ordered by highest balance.
+
+Example:
+Account A: 15,000
+Account B:  8,500
+Account C: -2,000
+
+Skills tested: LINQ, aggregation, decimal arithmetic and grouping.
+
+Expected output
+Sorted highest to lowest
+
+Account Number    Balance
+--------------------------------
+ACC010            35,000.00
+ACC004            25,000.00
+ACC001            15,000.00
+ACC008            12,000.00
+ACC002             8,500.00
+ACC006             4,500.00
+ACC009             1,500.00
+ACC005                 0.00
+ACC003            -2,000.00
+ACC007           -15,000.00
+--------------------------------
+Total accounts: 10
+
+Interview instruction: Try solving this using LINQ's GroupBy(), Sum() and OrderByDescending().
+
+Don't use a Dictionary or explicit foreach for your initial solution. I want to test your ability to express the aggregation declaratively using LINQ.
