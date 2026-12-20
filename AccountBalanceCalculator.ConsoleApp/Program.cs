@@ -11,10 +11,11 @@ string filePath = Path.Combine(
 
 try
 {
-    var accountFeed = new AccountFeed(filePath);
+    var reader = new TransactionReader(filePath);
+    var calculator = new AccountBalanceManager();
 
-    var transactions = await accountFeed.GetAccountTransactionsAsync();
-    var accountBalances = accountFeed.CalculateAccountBalances(transactions);
+    var transactions = await reader.GetAccountTransactionsAsync();
+    var accountBalances = calculator.CalculateAccountBalances(transactions);
 
     Console.WriteLine(
         $"{"Account Number", -14}" +
