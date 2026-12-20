@@ -36,6 +36,11 @@ public sealed class AccountFeed
         _filePath = filePath;
     }
 
+    /// <summary>
+    /// Get Account Transactions
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     public async Task<IReadOnlyList<AccountTransaction>> GetAccountTransactionsAsync(CancellationToken cancellationToken = default)
     {
         await using FileStream stream = File.OpenRead(_filePath);
@@ -49,7 +54,12 @@ public sealed class AccountFeed
             ?? throw new InvalidOperationException(
                 $"The file '{_filePath}' does not contain valid account transactions.");
     }
-    
+
+    /// <summary>
+    /// Calculate Account Balances
+    /// </summary>
+    /// <param name="transactions"></param>
+    /// <returns></returns>
     public IEnumerable<(string AccountNumber, decimal Balance)> CalculateAccountBalances(IReadOnlyList<AccountTransaction> transactions)
     {
         ArgumentNullException.ThrowIfNull(transactions, nameof(transactions));
